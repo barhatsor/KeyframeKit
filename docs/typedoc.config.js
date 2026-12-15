@@ -15,11 +15,7 @@ export default {
     "typedoc-plugin-no-inherit",
     "./typedoc/plugin-param-names.js",
     "./typedoc/plugin-markdown-mdn-links-fix.js",
-    "./typedoc/plugin-markdown-see-also.js",
-    //"typedoc-plugin-inline-sources",
-    //"typedoc-plugin-remark",
-    //"typedoc-github-wiki-theme",
-    //"typedoc-plugin-missing-exports"
+    "./typedoc/plugin-markdown-see-also.js"
   ],
 
   "tsconfig": "../tsconfig.json",
@@ -27,50 +23,34 @@ export default {
   "out": "docs/reference",
 
   "groupOrder": [
-    "Sourcing Stylesheets", "Converting Stylesheet Keyframes", "Defining Animations", "Data Types", "Errors", "Deprecated"
+    "Sourcing Stylesheets",
+    "Converting Stylesheet Keyframes",
+    "Defining Animations",
+    "Data Types",
+    "Errors",
+    "Deprecated"
   ],
 
   "validation": {
     "notExported": false
   },
 
-  //"excludeExternals": true,
-  //"placeInternalsInOwningModule": true,
-
   "disableSources": true,
   
-  //"flattenOutputFiles": false,
-
-  "router": "structure", // "member" // "module"
+  "router": "structure",
 
   "readme": "none",
-
-  //"sidebar": {
-    //"autoConfiguration": false,
-    //"heading": "[KeyframeKit](../wiki)"
-  //},
-
-  /* "remarkPlugins": [
-    ["remark-insert-headings", { "text": "Contents", "minHeadingCount": 1 }],
-    ["remark-toc", { "maxDepth": 3, "tight": true }],
-    //["remark-collapse", {"test": "Contents"}]
-  ], */
-  
-  //"modulesFileName": "index", // KeyframeKit
 
   "entryFileName": "index",
 
   "expandParameters": true,
   "expandObjects": true,
 
-  //"parametersFormat": "htmlTable",
-
   "useCodeBlocks": true,
 
-  //"hidePageTitle": true,
   "hidePageHeader": true,
 
-  //"namedParamName": "obj"
+  // "namedParamName": "obj"
 
   "navigationJson": "docs/reference/navigation.json",
   "navigation": {
@@ -83,11 +63,5 @@ export default {
     "member": `<div class="subheader">{keyword} {kind}</div> {name}`
   },
   
-  "inheritNone": true,
-
-  //"pageTitleTemplates": {
-    //"index": "Reference"
-  //},
-
-  //"hideBreadcrumbs": true
+  "inheritNone": true
 };

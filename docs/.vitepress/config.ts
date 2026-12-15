@@ -1,6 +1,5 @@
 import { defineConfig, postcssIsolateStyles } from 'vitepress'
-
-import referenceNavigationItems from './referenceNavigation.js';
+import { referenceNavigationItems } from './referenceNavigation.js'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -26,7 +25,6 @@ export default defineConfig({
 
        gtag('config', 'G-NY6W3XTT8W');`
     ]
-
   ],
     
   title: 'KeyframeKit',
@@ -105,38 +103,23 @@ export default defineConfig({
   // https://vitepress.dev/reference/site-config#transformpagedata
   // https://vitepress.dev/reference/frontmatter-config
   transformPageData(pageData, ctx) {
-
     const siteTitle = ctx.siteConfig.site.title;
 
     let title;
-
     if (pageData.frontmatter['layout'] === 'home') {
-
       title = `${pageData.frontmatter['hero'].name} | ${pageData.frontmatter['hero'].tagline}`;
-
     } else if (pageData.relativePath.startsWith('reference')) {
-
       title = `${pageData.title} - Reference | ${siteTitle}`;
-
     } else {
-
       title = `${pageData.title} | ${siteTitle}`;
-
     }
 
     pageData.title = title;
 
-
-    pageData.frontmatter['head'] ??= [];
-
-    pageData.frontmatter['head'].push([
-      'meta',
-      {
-        name: 'og:title',
-        content: pageData.title
-      }
-    ]);
+    const ogTitleMetaTag = ['meta', { name: 'og:title', content: pageData.title }];
     
+    pageData.frontmatter['head'] ??= [];
+    pageData.frontmatter['head'].push(ogTitleMetaTag);
   },
 
   vite: {

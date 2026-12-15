@@ -1,11 +1,9 @@
 
 import type { DefaultTheme } from 'vitepress';
-
 import type {
   NavigationJSON,
   NavigationItem as NavigationJSONItem
 } from 'typedoc-plugin-markdown';
-
 
 import navigationJSON from '../docs/reference/navigation.json' with { type: 'json' };
 
@@ -13,36 +11,29 @@ import navigationJSON from '../docs/reference/navigation.json' with { type: 'jso
 const navigationJSONItems: NavigationJSON = navigationJSON;
 
 const sidebarItems = navigationJSONItems.map(convertItem);
-  //.flatMap(item => item.children?.map(convertItem) ?? []);
-
-export default sidebarItems;
+export { sidebarItems as referenceNavigationItems };
 
 
-function convertItem(
-  inputItem: NavigationJSONItem
-): DefaultTheme.SidebarItem {
-
-  const link = inputItem.path ?? undefined;
-
+function convertItem(inputItem: NavigationJSONItem): DefaultTheme.SidebarItem {
+  const path = inputItem.path ?? undefined;
   const items = inputItem.children?.map(convertItem);
 
-  const isCollapsible = link !== undefined && items !== undefined;
-  let collapsedValue = isCollapsible ? false : undefined;
-
+  const isCollapsible = path !== undefined && items !== undefined;
+  let isCollapsed = isCollapsible ? false : undefined;
   if (inputItem.title === 'Deprecated') {
-    collapsedValue = true;
+    isCollapsed = true;
   }
 
-  const deprecatedBadge = (inputItem.isDeprecated ? ' <span class="deprecated"></span>' : '');
+  const deprecatedBadge = (inputItem.isDeprecated ? ` <span class="deprecated"></span>` : ``);
+  const text = `${inputItem.title}${deprecatedBadge}`;
 
-  let outputItem: DefaultTheme.SidebarItem = {
-    text: inputItem.title + deprecatedBadge,
-    link: link,
-    items: items,
+  const outputItem: DefaultTheme.SidebarItem = {
+    text,
+    link: path,
+    items,
     base: '/reference/',
-    collapsed: collapsedValue
+    collapsed: isCollapsed
   };
 
   return outputItem;
-
 }
