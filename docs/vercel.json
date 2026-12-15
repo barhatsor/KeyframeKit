@@ -1,5 +1,4 @@
 {
-  "installCommand": "rm -rf node_modules/monaco-editor && npm install",
   "cleanUrls": true,
   "headers": [
     {
