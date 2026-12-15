@@ -9,15 +9,15 @@ const projectConfig = ({ name, browsers }: {
   browsers: BrowserName[]
 }) => defineConfig({
   test: {
-    name: name,
+    name,
     browser: {
       provider: playwright(),
       enabled: true,
       headless: true,
       screenshotFailures: false,
-      instances: browsers.map(
-        browserName => ({ browser: browserName })
-      )
+      instances: browsers.map(browserName => ({
+        browser: browserName
+      }))
     }
   }
 });
@@ -39,7 +39,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
-      include: ['src/**/*.ts'],
+      include: ['src/**/*.ts']
     }
   }
 });

@@ -27,9 +27,11 @@ export default defineConfig([
         sourcemap: true,
         banner,
         generatedCode: 'es2015',
-        plugins: [terser({
-          compress: { passes: 2 }
-        })]
+        plugins: [
+          terser({
+            compress: { passes: 2 }
+          })
+        ]
       }
     ],
     plugins: [typescript()]
