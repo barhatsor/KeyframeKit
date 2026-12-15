@@ -1,8 +1,12 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "module": "esnext", // TS requires this for import attributes
+    // TS requires this for import attributes
+    "module": "esnext",
     "types": ["vite/client", "node"]
+  },
+  "vueCompilerOptions": {
+    "vitePressExtensions": [".md"]
   },
   "include": [".vitepress/**/*", "scripts/**/*"],
   "exclude": [".vitepress/cache", ".vitepress/dist"]
