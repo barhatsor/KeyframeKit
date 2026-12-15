@@ -1,40 +1,45 @@
 {
-  "name": "docs",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "vitepress dev",
+    "dev": "vitepress",
     "build": "vitepress build",
     "preview": "vitepress preview",
     "typecheck": "vue-tsc",
-    "bump": "npm run reference && npm run playground:bumplib && npm run generate-get-started",
+    "bump": "pnpm run reference && pnpm run playground:bumplib && pnpm run generate-get-started",
     "reference": "typedoc",
     "playground:bumplib": "mkdir -p ./docs/public/playground/KeyframeKit && cp -r ../dist ./docs/public/playground/KeyframeKit/",
-    "generate-get-started": "node scripts/generate-get-started.ts",
-    "postinstall": "patch-package"
+    "generate-get-started": "node scripts/generate-get-started.ts"
   },
   "dependencies": {
-    "@shikijs/monaco": "^4.5.0",
-    "monaco-editor": "^0.57.0",
-    "shiki": "^4.5.0",
-    "vue": "^3.5.43"
+    "@shikijs/langs": "^4.6.1",
+    "@shikijs/monaco": "^4.6.1",
+    "@shikijs/themes": "^4.6.1",
+    "monaco-editor": "^0.58.0",
+    "shiki": "^4.6.1",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@types/mdast": "^4.0.4",
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.12",
     "mdast-util-heading-range": "^4.0.0",
-    "mdast-util-to-markdown": "^2.2.0",
+    "mdast-util-to-markdown": "^2.2.6",
     "mdast-util-to-string": "^4.0.0",
-    "patch-package": "^8.0.1",
     "remark": "^15.0.1",
     "remark-frontmatter": "^5.0.0",
     "typedoc": "^0.28.20",
-    "typedoc-plugin-markdown": "^4.13.1",
+    "typedoc-plugin-markdown": "^4.14.1",
     "typedoc-plugin-mdn-links": "^5.1.1",
     "typedoc-plugin-no-inherit": "^1.6.1",
     "typescript": "^6.0.3",
-    "unist-util-visit": "^5.1.0",
-    "vitepress": "^2.0.0-alpha.19",
-    "vue-tsc": "^3.3.12"
+    "unist-util-visit": "^5.2.0",
+    "vite": "^8.4.2",
+    "vitepress": "^2.0.0-alpha.21",
+    "vue-tsc": "^3.4.1"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm"
+    }
   }
 }

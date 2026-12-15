@@ -1,7 +1,7 @@
-diff --git a/node_modules/monaco-editor/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js b/node_modules/monaco-editor/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js
+diff --git a/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js b/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js
 index ecf40c1..56c9e25 100644
---- a/node_modules/monaco-editor/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js
-+++ b/node_modules/monaco-editor/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js
+--- a/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js
++++ b/esm/vs/editor/contrib/hover/browser/resizableContentWidget.js
 @@ -1,7 +1,7 @@
  import { ResizableHTMLElement } from '../../../../base/browser/ui/resizable/resizable.js';
  import { Disposable } from '../../../../base/common/lifecycle.js';
@@ -31,10 +31,10 @@ index ecf40c1..56c9e25 100644
          const bodyBox = getClientArea(editorDomNode.ownerDocument.body);
          const mouseBottom = editorBox.top + mouseBox.top + mouseBox.height;
          return bodyBox.height - mouseBottom - BOTTOM_HEIGHT;
-diff --git a/node_modules/monaco-editor/esm/vs/editor/contrib/suggest/browser/suggestWidget.js b/node_modules/monaco-editor/esm/vs/editor/contrib/suggest/browser/suggestWidget.js
+diff --git a/esm/vs/editor/contrib/suggest/browser/suggestWidget.js b/esm/vs/editor/contrib/suggest/browser/suggestWidget.js
 index e903c70..6757b1c 100644
---- a/node_modules/monaco-editor/esm/vs/editor/contrib/suggest/browser/suggestWidget.js
-+++ b/node_modules/monaco-editor/esm/vs/editor/contrib/suggest/browser/suggestWidget.js
+--- a/esm/vs/editor/contrib/suggest/browser/suggestWidget.js
++++ b/esm/vs/editor/contrib/suggest/browser/suggestWidget.js
 @@ -1,4 +1,4 @@
 -import { Dimension, append, $, trackFocus, addStandardDisposableListener, hide, show, runAtThisOrScheduleAtNextAnimationFrame, getWindow, getClientArea, getDomNodePagePosition } from '../../../../base/browser/dom.js';
 +import { Dimension, append, $, trackFocus, addStandardDisposableListener, hide, show, runAtThisOrScheduleAtNextAnimationFrame, getWindow, getClientArea } from '../../../../base/browser/dom.js';
@@ -51,10 +51,10 @@ index e903c70..6757b1c 100644
              const cursorBox = this.editor.getScrolledVisiblePosition(this.editor.getPosition());
              const cursorBottom = editorBox.top + cursorBox.top + cursorBox.height;
              const maxHeightBelow = Math.min(bodyBox.height - cursorBottom - info.verticalPadding, fullHeight);
-diff --git a/node_modules/monaco-editor/esm/vs/languages/features/typescript/languageFeatures.js b/node_modules/monaco-editor/esm/vs/languages/features/typescript/languageFeatures.js
+diff --git a/esm/vs/languages/features/typescript/languageFeatures.js b/esm/vs/languages/features/typescript/languageFeatures.js
 index b3f75e0..aed52db 100644
---- a/node_modules/monaco-editor/esm/vs/languages/features/typescript/languageFeatures.js
-+++ b/node_modules/monaco-editor/esm/vs/languages/features/typescript/languageFeatures.js
+--- a/esm/vs/languages/features/typescript/languageFeatures.js
++++ b/esm/vs/languages/features/typescript/languageFeatures.js
 @@ -413,16 +413,19 @@ ${tagToString(tag)}`;
  }
  function tagToString(tag) {
@@ -81,10 +81,10 @@ index b3f75e0..aed52db 100644
  }
  class SignatureHelpAdapter extends Adapter {
    constructor() {
-diff --git a/node_modules/monaco-editor/esm/vs/platform/hover/browser/hoverService.js b/node_modules/monaco-editor/esm/vs/platform/hover/browser/hoverService.js
+diff --git a/esm/vs/platform/hover/browser/hoverService.js b/esm/vs/platform/hover/browser/hoverService.js
 index 0d83a39..b426c94 100644
---- a/node_modules/monaco-editor/esm/vs/platform/hover/browser/hoverService.js
-+++ b/node_modules/monaco-editor/esm/vs/platform/hover/browser/hoverService.js
+--- a/esm/vs/platform/hover/browser/hoverService.js
++++ b/esm/vs/platform/hover/browser/hoverService.js
 @@ -704,9 +704,12 @@ class HoverContextViewDelegate {
          return this._hover;
      }

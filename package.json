@@ -24,6 +24,7 @@
     "performance",
     "typescript"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -34,6 +35,10 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "rollup -c",
     "dev": "rollup -c --watch",
@@ -43,21 +48,26 @@
     "typecheck": "tsc",
     "prerelease": "test -z \"$(git status --porcelain)\" || (echo 'Commit or stash your changes before releasing.' && exit 1)",
     "release": "bumpp --all",
-    "version": "npm run build && npm run docs:bump",
-    "docs:bump": "npm --prefix docs run bump",
-    "docs:dev": "npm --prefix docs run dev"
+    "version": "pnpm run build && pnpm run docs:bump",
+    "docs:bump": "pnpm --prefix docs run bump",
+    "docs:dev": "pnpm --prefix docs run dev"
   },
   "devDependencies": {
-    "@rollup/plugin-terser": "^1.0.0",
-    "@rollup/plugin-typescript": "^12.3.0",
-    "@vitest/browser-playwright": "^5.0.3",
-    "@vitest/coverage-v8": "^5.0.3",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@rollup/plugin-typescript": "^12.4.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "bumpp": "^12.3.0",
     "changelogithub": "^15.0.5",
-    "rollup": "^4.64.0",
+    "rollup": "^4.71.0",
     "rollup-dts-bundler": "^1.0.7",
-    "tslib": "^2.8.1",
+    "tslib": "^2.9.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm"
+    }
   }
 }

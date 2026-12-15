@@ -4,11 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
-
-# Clear GitHub token permissions
-permissions: {}
 
 # Cancel identical concurrent CI runs
 concurrency:
@@ -21,54 +17,32 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      # Install Node, pnpm and dependencies
+      - uses: pnpm/setup@v3
         with:
-          node-version: lts/*
-          cache: npm
+          version: 12
+          runtime: node@lts
+          cache: true
+          require-lockfile: true
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Get Playwright version
-        id: playwright-version
-        run: echo "version=$(npx playwright --version)" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v5
+      # Get Playwright version
+      - id: playwright-version
+        run: echo "version=$(pnpm exec playwright --version)" >> "$GITHUB_OUTPUT"
+      # Cache Playwright browsers
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+      # Install Playwright browsers
+      - run: pnpm exec playwright install --with-deps
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+      # Typecheck and test
+      - run: pnpm run typecheck
+      - run: pnpm run test
 
-      - name: Run tests
-        run: npm run test
-
-      - name: Generate coverage
-        run: npm run coverage
-
-      - name: Upload coverage to Coveralls
-        uses: coverallsapp/github-action@v2
+      # Upload coverage to Coveralls
+      - run: pnpm run coverage
+      - uses: coverallsapp/github-action@v2
         with:
           file: ./coverage/lcov.info
-
-  typecheck-and-build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Build
-        run: npm run build

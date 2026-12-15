@@ -2,8 +2,7 @@ name: Release
 
 on:
   push:
-    tags: 
-      - 'v*'
+    tags: ['v*']
 
 # Queue release jobs so they always release in order
 concurrency:
@@ -20,29 +19,24 @@ jobs:
       id-token: write # To publish to NPM with provenance
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
-          # Fetch full branch/tag history for the release notes
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v6
+          fetch-depth: 0 # Fetch full branch/tag history for release notes
+      # Install Node, pnpm and dependencies
+      - uses: pnpm/setup@v3
         with:
-          node-version: 'lts/*'
-          cache: npm
-          registry-url: https://registry.npmjs.org
-
-      - name: Install dependencies
-        run: npm ci
+          version: latest
+          runtime: node@lts
+          cache: true
+          require-lockfile: true
 
       # Build for release
-      - name: Build
-        run: npm run build
+      - run: pnpm run build
+      
+      # Publish with provenance (don't check detached checkout)
+      - run: pnpm publish --no-git-checks
 
-      # Publish with provenance, then create the GitHub release
-      # with auto-generated release notes
-      - name: Release
+      # Create GitHub release with auto-generated release notes
+      - run: pnpm exec changelogithub --no-emoji --no-contributors
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          npm publish --provenance --access public
-          npx changelogithub --no-emoji --no-contributors
