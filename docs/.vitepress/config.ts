@@ -71,12 +71,14 @@ export default defineConfig({
           if (
             // !env.relativePath.startsWith('reference') ||
             env.relativePath === 'reference/index.md'
-          ) return ''
+          ) {
+            return ''
+          }
 
-          src = src.split('## See Also')[0];
+          src = src.split('## See Also')[0]
 
           const html = await md.renderAsync(src, env)
-          //if (env.frontmatter?.search === false) return ''
+          // if (env.frontmatter?.search === false) { return '' }
           
           return html
         }
@@ -103,23 +105,23 @@ export default defineConfig({
   // https://vitepress.dev/reference/site-config#transformpagedata
   // https://vitepress.dev/reference/frontmatter-config
   transformPageData(pageData, ctx) {
-    const siteTitle = ctx.siteConfig.site.title;
+    const siteTitle = ctx.siteConfig.site.title
 
-    let title;
+    let title
     if (pageData.frontmatter['layout'] === 'home') {
-      title = `${pageData.frontmatter['hero'].name} | ${pageData.frontmatter['hero'].tagline}`;
+      title = `${pageData.frontmatter['hero'].name} | ${pageData.frontmatter['hero'].tagline}`
     } else if (pageData.relativePath.startsWith('reference')) {
-      title = `${pageData.title} - Reference | ${siteTitle}`;
+      title = `${pageData.title} - Reference | ${siteTitle}`
     } else {
-      title = `${pageData.title} | ${siteTitle}`;
+      title = `${pageData.title} | ${siteTitle}`
     }
 
-    pageData.title = title;
+    pageData.title = title
 
-    const ogTitleMetaTag = ['meta', { name: 'og:title', content: pageData.title }];
+    const ogTitleMetaTag = ['meta', { name: 'og:title', content: pageData.title }]
     
-    pageData.frontmatter['head'] ??= [];
-    pageData.frontmatter['head'].push(ogTitleMetaTag);
+    pageData.frontmatter['head'] ??= []
+    pageData.frontmatter['head'].push(ogTitleMetaTag)
   },
 
   vite: {

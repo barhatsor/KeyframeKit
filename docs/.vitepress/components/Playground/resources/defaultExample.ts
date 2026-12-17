@@ -1,13 +1,13 @@
 
 import type { Tab } from '../types'
 
-// const isTouchDevice = window.matchMedia('(hover: none)').matches;
+/** @param isTouchDevice `window.matchMedia('(hover: none)').matches` */
 export function getDefaultExample({ isTouchDevice }: {
   isTouchDevice: boolean
 }): Record<Tab, string> {
 
-const jsAnimActivateEvent = isTouchDevice ? 'touchstart' : 'mouseenter';
-const jsAnimDeactivateEvent = isTouchDevice ? 'touchend' : 'mouseleave';
+const jsAnimActivateEvent = isTouchDevice ? 'touchstart' : 'mouseenter'
+const jsAnimDeactivateEvent = isTouchDevice ? 'touchend' : 'mouseleave'
 
 const js = `import {
   getDocumentStyleSheetsOnLoad, convertStyleSheetKeyframes
@@ -90,7 +90,7 @@ function updateProgressBar() {
   );
   if (!isPlaying) return;
   requestAnimationFrame(updateProgressBar);
-}`;
+}`
 
 
 const css = `@keyframes rotate {
@@ -149,7 +149,7 @@ body {
   flex-flow: column;
   user-select: none;
   -webkit-user-select: none;
-}`;
+}`
 
 
 const htmlDesktop = `<div class="text-anim">
@@ -160,7 +160,7 @@ const htmlDesktop = `<div class="text-anim">
   <span>r</span>
 </div>
 
-<div class="progress-bar"></div>`;
+<div class="progress-bar"></div>`
 
 const htmlMobile = `<div class="text-anim">
   <span>H</span>
@@ -169,11 +169,11 @@ const htmlMobile = `<div class="text-anim">
   <span>d</span>
 </div>
 
-<div class="progress-bar"></div>`;
+<div class="progress-bar"></div>`
 
-const html = isTouchDevice ? htmlMobile : htmlDesktop;
+const html = isTouchDevice ? htmlMobile : htmlDesktop
 
 
-return { JS: js, CSS: css, HTML: html };
+return { JS: js, CSS: css, HTML: html }
 
 }
