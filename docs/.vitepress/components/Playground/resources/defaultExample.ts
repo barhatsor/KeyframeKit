@@ -1,5 +1,5 @@
 
-import type { Tab } from '../types'
+import type { Tab } from '../types.ts'
 
 /** @param isTouchDevice `window.matchMedia('(hover: none)').matches` */
 export function getDefaultExample({ isTouchDevice }: {

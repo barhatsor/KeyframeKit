@@ -3,6 +3,8 @@
   "compilerOptions": {
     // TS requires this for import attributes
     "module": "esnext",
+    // Vite components don't play nice with this
+    "rewriteRelativeImportExtensions": false,
     "types": ["vite/client", "node"]
   },
   "vueCompilerOptions": {

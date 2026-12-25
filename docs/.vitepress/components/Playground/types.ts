@@ -1,3 +1,4 @@
+
 export type Tab = 'JS' | 'CSS' | 'HTML'
 
 export interface PlaygroundOptions {

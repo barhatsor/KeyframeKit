@@ -1,3 +1,4 @@
+
 /**
  * Loads the KeyframeKit library build artifacts needed by the playground: the
  * type declarations for the editor, and the library source as an
@@ -7,9 +8,11 @@
  * they would return an invalid response when navigating from another page due to a Vue bug.
  */
 export async function fetchPlaygroundLib() {
+  const fetchAsText = (url: string) => fetch(url).then(resp => resp.text())
+
   const [dtsSource, jsSource] = await Promise.all([
-    fetch('/playground/KeyframeKit/dist/index.d.ts').then(res => res.text()),
-    fetch('/playground/KeyframeKit/dist/index.js').then(res => res.text())
+    fetchAsText('/playground/KeyframeKit/dist/index.d.ts'),
+    fetchAsText('/playground/KeyframeKit/dist/index.js')
   ])
 
   const importMap = `

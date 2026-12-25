@@ -1,13 +1,14 @@
+
 // Client-only: monaco and its workers can't run during SSR, so this
 // directory is only loaded through `useEditor`'s dynamic import.
 
+import type { Tab, Playground, PlaygroundOptions } from '../types.ts'
+
 import * as monaco from 'monaco-editor'
 
-import './workers'
-import { setupHighlighting, themeFor } from './highlighting'
-import { retainTouchTargets } from './touchTargets'
-
-import type { Tab, Playground, PlaygroundOptions } from '../types'
+import './workers.ts'
+import { setupHighlighting, themeFor } from './highlighting.ts'
+import { retainTouchTargets } from './touchTargets.ts'
 
 function setupKeyframeKitTypes(dtsSource: string) {
   monaco.typescript.typescriptDefaults.setCompilerOptions({
@@ -58,7 +59,6 @@ function createModel(value: string, language: string, uriStr: string) {
 export async function createPlayground(
   { container, code, dtsSource, isDark, isTouchDevice, onChange }: PlaygroundOptions
 ): Promise<Playground> {
-
   await setupHighlighting()
 
   const dtsLib = setupKeyframeKitTypes(dtsSource)
@@ -90,6 +90,7 @@ export async function createPlayground(
       // let the wheel scroll the page instead
       // alwaysConsumeMouseWheel: false,
       ignoreHorizontalScrollbarInContentHeight: true,
+      useShadows: false,
       ...(isTouchDevice ? {
         verticalScrollbarSize: 10,
         verticalSliderSize: 4,
@@ -120,7 +121,6 @@ export async function createPlayground(
   })
 
   return {
-
     showTab(tab) {
       if (tab === currentTab) return
       viewStates[currentTab] = editor.saveViewState()
@@ -145,7 +145,5 @@ export async function createPlayground(
       Object.values(models).forEach(model => model.dispose())
       dtsLib.dispose()
     }
-
   }
-
 }

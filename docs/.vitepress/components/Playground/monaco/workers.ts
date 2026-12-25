@@ -1,3 +1,4 @@
+
 // Wires up monaco's web workers (using Vite `?worker` imports).
 // Importing this module registers the global MonacoEnvironment.
 

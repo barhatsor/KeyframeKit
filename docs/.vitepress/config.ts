@@ -1,5 +1,6 @@
+
 import { defineConfig, postcssIsolateStyles } from 'vitepress'
-import { referenceNavigationItems } from './referenceNavigation.js'
+import { referenceNavigationItems } from './referenceNavigation.ts'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({

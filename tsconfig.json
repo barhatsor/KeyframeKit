@@ -7,6 +7,9 @@
 
     "moduleDetection": "force",
 
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+
     "noUncheckedIndexedAccess": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
@@ -18,7 +21,7 @@
     "erasableSyntaxOnly": true,
 
     "skipLibCheck": true,
-    "noEmit": true,
+    "noEmit": true
   },
   "include": ["src"]
 }
