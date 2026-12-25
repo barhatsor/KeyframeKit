@@ -1,7 +1,9 @@
-import { onBeforeUnmount, type ShallowRef } from 'vue'
 
-import { interFontDec } from './resources/interFont'
-import type { Tab } from './types'
+import type { ShallowRef } from 'vue'
+import type { Tab } from './types.ts'
+import { onBeforeUnmount } from 'vue'
+
+import { interFontDec } from './resources/interFont.ts'
 
 export interface PreviewSource {
   code: Record<Tab, string>

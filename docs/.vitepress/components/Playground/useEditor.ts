@@ -1,7 +1,8 @@
-import { ref, watch, onBeforeUnmount, type Ref, type ShallowRef } from 'vue'
-import { useData } from 'vitepress'
 
-import type { Tab, Playground, PlaygroundOptions } from './types'
+import type { Ref, ShallowRef } from 'vue'
+import type { Tab, Playground, PlaygroundOptions } from './types.ts'
+import { ref, watch, onBeforeUnmount } from 'vue'
+import { useData } from 'vitepress'
 
 /**
  * Owns the playground's monaco editor: loads it lazily on the client
